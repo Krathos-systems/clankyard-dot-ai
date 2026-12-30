@@ -1,0 +1,42 @@
+/* Fonts come from this site itself: the CSP in nginx.conf allows no other origin. */
+@import "@fontsource/bungee/latin.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "tailwindcss";
+
+/* An old workshop: machines in green enamel, with red lead where the paint came off. */
+@theme {
+  --color-ground: #0b2a20;
+  --color-panel: #12392c;
+  --color-raised: #1f5641;
+  --color-ink: #f5f0dd;
+  --color-dim: #b3c7ba;
+  --color-lead: #ff7a4a;
+  --font-sans: "Atkinson Hyperlegible Next Variable", sans-serif;
+  --font-sign: "Bungee", sans-serif;
+  --animate-hop: hop 0.5s steps(4) 2;
+  @keyframes hop { 50% { transform: translateY(-20%); } }
+  --animate-carry: carry 1.1s steps(14) 0.3s both;
+  @keyframes carry { from { left: var(--from); } to { left: var(--to); } }
+}
+
+/* Corners in steps, like the pixels of the robots. */
+@utility notched {
+  --n: 6px;
+  clip-path: polygon(
+    0 calc(2 * var(--n)), var(--n) calc(2 * var(--n)), var(--n) var(--n), calc(2 * var(--n)) var(--n), calc(2 * var(--n)) 0,
+    calc(100% - 2 * var(--n)) 0, calc(100% - 2 * var(--n)) var(--n), calc(100% - var(--n)) var(--n), calc(100% - var(--n)) calc(2 * var(--n)), 100% calc(2 * var(--n)),
+    100% calc(100% - 2 * var(--n)), calc(100% - var(--n)) calc(100% - 2 * var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - 2 * var(--n)) calc(100% - var(--n)), calc(100% - 2 * var(--n)) 100%,
+    calc(2 * var(--n)) 100%, calc(2 * var(--n)) calc(100% - var(--n)), var(--n) calc(100% - var(--n)), var(--n) calc(100% - 2 * var(--n)), 0 calc(100% - 2 * var(--n))
+  );
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+  body { @apply bg-ground text-ink font-sans text-lg leading-relaxed antialiased; }
+  main a:not(.notched), footer a { @apply underline decoration-lead decoration-2 underline-offset-4 hover:text-lead; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+  /* The notches would cut off an outline on the outside. */
+  .notched:focus-visible { outline-offset: -8px; outline-color: currentColor; }
+  ::selection { background: var(--color-lead); color: #000; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
